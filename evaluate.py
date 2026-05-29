@@ -1,8 +1,3 @@
-"""
-FairGIN evaluation script.
-Loads a trained checkpoint and reports full cold-start metrics on V_B stations.
-"""
-
 import argparse
 import numpy as np
 import torch
