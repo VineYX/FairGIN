@@ -1,13 +1,3 @@
-"""
-FairGIN training script.
-
-Changes vs. original:
-  - Validation ESIT mask is fixed once (stable early-stopping signal)
-  - Periodic evaluation on true V_B stations every `eval_every` epochs
-  - Full evaluation on best checkpoint after training completes
-  - Tensorboard logs include MAE and |RFG| on V_B stations
-"""
-
 import os
 import math
 import argparse
