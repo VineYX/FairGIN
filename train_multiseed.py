@@ -1,4 +1,3 @@
-"""Train FairGIN with multiple seeds and keep the best checkpoint by val loss."""
 import os, math, random, sys
 import numpy as np
 import torch
