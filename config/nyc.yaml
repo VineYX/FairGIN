@@ -1,0 +1,43 @@
+dataset:
+  name: nyc
+  existing_stations_path: data/nyc/existing_stations.csv
+  new_stations_path: data/nyc/new_stations.csv
+  trips_path: data/nyc/trips.csv
+  acs_path: data/nyc/acs_income.csv
+  census_tracts_path: data/nyc/census_tracts.geojson
+  poi_path: data/nyc/poi.csv
+  weather_path: data/nyc/weather.csv
+  taxi_path: data/nyc/taxi_flow.csv
+
+features:
+  poi_radius: 300
+  temporal_steps: 24
+  feature_dim: 64
+
+graph:
+  alpha: 0.4
+  beta: 0.3
+  gamma: 0.3
+  distance_threshold: 1500
+
+model:
+  hidden_dim: 128
+  num_gcn_layers: 2
+  dropout: 0.3
+
+esit:
+  mask_ratio: 0.15
+
+training:
+  epochs: 300
+  warmup_epochs: 10
+  lr: 0.001
+  weight_decay: 1.0e-4
+  lambda_sim: 0.5
+  lambda_fair: 0.02
+  patience: 40
+  seed: 42
+
+deployment:
+  alpha: 0.2
+  top_k: 10

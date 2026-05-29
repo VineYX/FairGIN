@@ -1,0 +1,42 @@
+dataset:
+  name: seattle
+  existing_stations_path: data/seattle/existing_stations.csv
+  new_stations_path: data/seattle/new_stations.csv
+  trips_path: data/seattle/trips.csv
+  acs_path: data/seattle/acs_income.csv
+  census_tracts_path: data/seattle/census_tracts.geojson
+  poi_path: data/seattle/poi.csv
+  weather_path: data/seattle/weather.csv
+  taxi_path: data/seattle/taxi_flow.csv
+
+features:
+  poi_radius: 300
+  temporal_steps: 24
+  feature_dim: 64
+
+graph:
+  alpha: 0.4
+  beta: 0.3
+  gamma: 0.3
+  distance_threshold: 1500
+
+model:
+  hidden_dim: 128
+  num_gcn_layers: 2
+  dropout: 0.3
+
+esit:
+  mask_ratio: 0.15
+
+training:
+  epochs: 100
+  lr: 0.001
+  weight_decay: 1.0e-4
+  lambda_sim: 0.5
+  lambda_fair: 0.3
+  patience: 20
+  seed: 42
+
+deployment:
+  alpha: 0.2
+  top_k: 10
