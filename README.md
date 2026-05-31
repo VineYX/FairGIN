@@ -1,8 +1,5 @@
 # FairGIN: Fairness-Aware Demand Prediction for Expanding Bike-Sharing Systems
 
-Official implementation of our paper:  
-**FairGIN: Fairness-Aware Demand Prediction for Expanding Bike-Sharing Systems**
-
 ---
 
 ### 🔍 Overview
