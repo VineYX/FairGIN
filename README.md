@@ -25,37 +25,7 @@ To support more equitable low-carbon mobility, FairGIN incorporates an **income-
 
 - **Fairness-Aware Training Objective**: Introduces income-stratified regularization to reduce demand prediction disparities between advantaged and disadvantaged communities.
 
-- **Equity-Aware Deployment Score**: Adjusts candidate-station rankings with an income-group bonus, improving service coverage in lower-income neighborhoods while maintaining practical demand relevance.
-
----
-
-### 📊 Experimental Results
-
-Extensive experiments on **NYC Citi Bike** and **Seattle Bikeshare** datasets show that FairGIN improves demand prediction accuracy while reducing income-based disparities across different urban expansion settings.
-
-Compared with traditional forecasting methods and recent graph-based models, FairGIN achieves consistently better performance on newly deployed stations in terms of both prediction error and fairness metrics.
-
-| Model | MAE ↓ | RMSE ↓ | RFG ↓ | IFG ↓ |
-|---|---:|---:|---:|---:|
-| Historical Average | - | - | - | - |
-| GraphSAGE | - | - | - | - |
-| STGCN | - | - | - | - |
-| GAT | - | - | - | - |
-| **FairGIN (Ours)** | **Best** | **Best** | **Best** | **Best** |
-
-> ✅ FairGIN jointly improves **new-station demand prediction accuracy** and **income-stratified fairness** under dynamic network expansion.
-
----
-
-### ⚖️ Deployment Strategies
-
-We compare three candidate-station selection strategies:
-
-- **Demand-Only Ranking**: Selects stations solely according to predicted demand.
-- **Random Selection**: Serves as an uninformed reference strategy.
-- **FairGIN Ranking**: Applies an equity-aware deployment score with an income-group adjustment.
-
-The results show that demand-only ranking may favor historically high-ridership areas, while FairGIN selects a more balanced proportion of stations from disadvantaged communities without ignoring demand potential.
+- **Equita-Aware Deployment**: Adjusts candidate-station rankings with an income-group bonus, improving service coverage in lower-income neighborhoods while maintaining practical demand relevance.
 
 ---
 
@@ -112,34 +82,6 @@ python deployment_simulation.py \
   --checkpoint checkpoints/NYC_best.pt \
   --topk 10 20 30
 ```
-
----
-
-### 📂 Repository Structure
-
-```text
-FairGIN/
-├── data/
-│   └── README.md
-├── configs/
-│   ├── NYC.yaml
-│   └── Seattle.yaml
-├── models/
-│   ├── fairgin.py
-│   ├── esit.py
-│   ├── knowledge_transfer.py
-│   └── fairness_loss.py
-├── utils/
-├── train.py
-├── evaluate.py
-├── deployment_simulation.py
-├── requirements.txt
-├── Framework.png
-└── README.md
-```
-
----
-
 ### 📬 Contact
 
 If you have any questions, please feel free to reach out:
